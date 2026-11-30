@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Username Generator: Random, Instagram, TikTok, Roblox, Minecraft, Discord & More</title>
+<meta name="description" content="Free username generator for Instagram, TikTok, Roblox, Minecraft, Discord, Reddit and Twitch. Make random, aesthetic, cool, funny, unique and AI-style usernames from your name or keywords.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Username Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this username generator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Generate as many usernames as you like for Instagram, TikTok, Roblox, Minecraft, Discord, Reddit and Twitch."}},{"@type":"Question","name":"Does it check if a username is available?","acceptedAnswer":{"@type":"Answer","text":"No. Copy a name and try it in the app to see if it is free."}}]}</script>
+<style>
+:root{--bg:#eef4f1;--surface:#fff;--ink:#14232b;--muted:#566870;--line:#cfdcd6;--accent:#5b3df5;--on-accent:#fff;--chip:#e2ece7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1f;--surface:#18272e;--ink:#eaf3ef;--muted:#9bb0a8;--line:#2b3f47;--accent:#8f7bff;--on-accent:#0f1a1f;--chip:#22343c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1f;--surface:#18272e;--ink:#eaf3ef;--muted:#9bb0a8;--line:#2b3f47;--accent:#8f7bff;--on-accent:#0f1a1f;--chip:#22343c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.55}
+main{max-width:680px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:clamp(2rem,7vw,2.9rem);font-weight:800;margin:0 0 6px;letter-spacing:-.02em;line-height:1.1}
+.sub{color:var(--muted);margin:0 0 22px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+label,.lb{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:1.1rem;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:.95rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:16px}
+.opts label{display:flex;gap:6px;align-items:center;margin:0;font-weight:400}
+.go{margin-top:18px;width:100%;font:inherit;font-weight:800;font-size:1.1rem;padding:14px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+.go:active{transform:scale(.98)}
+h2{font-size:1.15rem;margin:0 0 4px}
+.res{margin-top:26px}
+.res h2{margin-bottom:10px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px}
+li span{flex:1;font-size:1.15rem;font-weight:600;overflow-wrap:anywhere}
+li button{font:inherit;font-size:.9rem;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+li button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+li.empty{border:0;background:none;color:var(--muted)}
+.note{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+.guide{margin-top:44px;border-top:1px solid var(--line)}
+.guide section{padding:18px 0;border-bottom:1px solid var(--line)}
+.guide p{margin:0 0 10px;color:var(--muted);max-width:60ch}
+.guide button{font:inherit;font-size:.92rem;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="gen">Username generator</h1>
+<p class="sub">Make random, aesthetic, cool, funny or unique usernames for Instagram, TikTok, Roblox, Minecraft, Discord, Reddit and Twitch.</p>
+<div class="panel">
+<label for="kw">Your name or keywords (optional, separate with commas)</label>
+<input id="kw" type="text" placeholder="e.g. Fazal, moon" autocomplete="off" maxlength="40">
+<div class="row"><span class="lb" id="pl">Platform</span><div class="chips" id="plat" role="group" aria-labelledby="pl"></div></div>
+<div class="row"><span class="lb" id="sl">Style</span><div class="chips" id="styles" role="group" aria-labelledby="sl"></div></div>
+<div class="row opts">
+<label><input type="checkbox" id="num" checked> Add numbers</label>
+<label><input type="checkbox" id="low" checked> Lowercase</label>
+</div>
+<button class="go" id="go">Generate usernames</button>
+</div>
+<div class="res">
+<h2>Ideas</h2>
+<ul id="out"><li class="empty">Press “Generate usernames” to start.</li></ul>
+<p class="note" id="rule"></p>
+<h2 style="margin-top:22px">Saved</h2>
+<ul id="fav"><li class="empty">Tap Save on a name you like.</li></ul>
+</div>
+
+<div class="guide">
+<section><h2>Username generator</h2><p>Pick a platform and a style, add your name if you like, and get ten fresh ideas every time you press the button.</p><button data-p="any" data-s="random">Generate usernames</button></section>
+<section><h2>Random username generator</h2><p>Want surprises? The random mode mixes aesthetic, cool, funny, AI and invented words in one list.</p><button data-p="any" data-s="random">Generate random usernames</button></section>
+<section><h2>Instagram username generator</h2><p>Names stay within Instagram’s 30 characters and use only letters, numbers, dots and underscores. This is also a username generator for Instagram bios, reels and business pages.</p><button data-p="instagram" data-s="random">Generate Instagram usernames</button></section>
+<section><h2>TikTok username generator</h2><p>Short, easy to say and easy to remember, within TikTok’s 24 character limit.</p><button data-p="tiktok" data-s="random">Generate TikTok usernames</button></section>
+<section><h2>Roblox username generator</h2><p>Gamer-style names of 3 to 20 characters with at most one underscore, as Roblox requires.</p><button data-p="roblox" data-s="gamer">Generate Roblox usernames</button></section>
+<section><h2>Minecraft username generator</h2><p>Builder and creeper-style names that fit Minecraft’s 16 character limit.</p><button data-p="minecraft" data-s="gamer">Generate Minecraft usernames</button></section>
+<section><h2>Discord username generator</h2><p>Lowercase names with letters, numbers, dots and underscores, ready for your Discord profile.</p><button data-p="discord" data-s="cool">Generate Discord usernames</button></section>
+<section><h2>Reddit username generator</h2><p>Names of 3 to 20 characters using letters, numbers, hyphens and underscores.</p><button data-p="reddit" data-s="random">Generate Reddit usernames</button></section>
+<section><h2>Twitch username generator</h2><p>Streamer-friendly names of 4 to 25 characters that look good on a channel banner.</p><button data-p="twitch" data-s="gamer">Generate Twitch usernames</button></section>
+<section><h2>Aesthetic username generator</h2><p>Soft, dreamy words like moon, velvet and honey for an aesthetic username generator look. Works for any platform.</p><button data-p="any" data-s="aesthetic">Generate aesthetic usernames</button></section>
+<section><h2>Cool username generator</h2><p>Bold, sharp names built from words like shadow, nova and phantom.</p><button data-p="any" data-s="cool">Generate cool usernames</button></section>
+<section><h2>Funny username generator</h2><p>Silly combinations like Captain Pickle or Sir Lagsalot that make people smile.</p><button data-p="any" data-s="funny">Generate funny usernames</button></section>
+<section><h2>Unique username generator</h2><p>Invented, pronounceable words that nobody else is likely to have, which helps when common names are taken.</p><button data-p="any" data-s="unique">Generate unique usernames</button></section>
+<section><h2>AI username generator</h2><p>Futuristic, tech-flavoured names like NeuralPulse or QuantumByte. These come from word lists and rules, not from a language model.</p><button data-p="any" data-s="ai">Generate AI-style usernames</button></section>
+<section><h2>Username generator with name</h2><p>Type your first name and every idea is built around it.</p><button data-focus="1" data-p="any" data-s="random">Add my name</button></section>
+<section><h2>Username generator using keywords</h2><p>Enter one or more words, such as a hobby, a city or a favourite colour, separated by commas.</p><button data-focus="1" data-p="any" data-s="random">Add keywords</button></section>
+</div>
+
+<h2 style="margin-top:34px">Questions</h2>
+<details><summary>Is this username generator free?</summary><p>Yes. Generate as many names as you like.</p></details>
+<details><summary>Does it check if a username is available?</summary><p>No. It cannot see the databases of other apps, so copy a name and try it on the platform to see if it is free.</p></details>
+<details><summary>How do I get a really unique username?</summary><p>Choose the Unique style and add your own keywords. Adding a number also helps when a name is taken.</p></details>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id),pick=a=>a[Math.floor(Math.random()*a.length)];
+const B={
+aesthetic:{p:['soft','lunar','honey','velvet','dream','moon','cloud','pearl','misty','golden','rose','amber','sage','ivory'],s:['petals','glow','diary','haze','bloom','muse','echo','dew','whisper','poet','mist','void','garden']},
+cool:{p:['Shadow','Neo','Alpha','Storm','Nova','Iron','Blaze','Zen','Frost','Apex','Rogue','Onyx'],s:['Wolf','King','Hunter','Pro','Ace','Rider','Vibe','Edge','Phantom','Viper','Reaper','Fang']},
+funny:{p:['Captain','Sir','Lord','Professor','Agent','Dr','Chef','Baby','Big','Sleepy'],s:['Snacks','Lagsalot','Potato','Noodle','Pickle','Nugget','Waffle','Crumbs','Banana','Toast','Meatball','Sneeze']},
+ai:{p:['Neural','Quantum','Cyber','Synth','Algo','Data','Logic','Binary','Nano','Hyper','Robo','Proto'],s:['Mind','Core','Node','Byte','Pulse','Matrix','Bot','Flux','Prompt','Circuit','Vector','Cortex']},
+gamer:{p:['Dark','Pixel','Turbo','Ghost','Toxic','Rapid','Sniper','Mega','Cyber','Epic','Savage','Lucky'],s:['Gamer','Slayer','Ninja','Legend','Killer','Warrior','Clutch','Builder','Creeper','Boss','Master']},
+unique:{}
+};
+const SL={random:'Random',aesthetic:'Aesthetic',cool:'Cool',funny:'Funny',unique:'Unique',ai:'AI-style',gamer:'Gamer'};
+const P={
+any:{n:'Any',re:/[^a-z0-9._]/gi,sep:['_','.',''],min:3,max:22,note:'Any platform: letters, numbers, dots and underscores.'},
+instagram:{n:'Instagram',re:/[^a-z0-9._]/gi,sep:['_','.',''],min:3,max:30,lc:1,note:'Instagram: up to 30 characters, letters, numbers, . and _.'},
+tiktok:{n:'TikTok',re:/[^a-z0-9._]/gi,sep:['_','.',''],min:3,max:24,lc:1,note:'TikTok: up to 24 characters, letters, numbers, . and _.'},
+roblox:{n:'Roblox',re:/[^a-z0-9_]/gi,sep:['_',''],min:3,max:20,one:1,note:'Roblox: 3 to 20 characters, letters, numbers and one underscore at most.'},
+reddit:{n:'Reddit',re:/[^a-z0-9_-]/gi,sep:['_','-',''],min:3,max:20,note:'Reddit: 3 to 20 characters, letters, numbers, - and _.'},
+minecraft:{n:'Minecraft',re:/[^a-z0-9_]/gi,sep:['_',''],min:3,max:16,note:'Minecraft: 3 to 16 characters, letters, numbers and _.'},
+discord:{n:'Discord',re:/[^a-z0-9._]/gi,sep:['_','.',''],min:2,max:32,lc:1,note:'Discord: lowercase letters, numbers, . and _.'},
+twitch:{n:'Twitch',re:/[^a-z0-9_]/gi,sep:['_',''],min:4,max:25,note:'Twitch: 4 to 25 characters, letters, numbers and _.'}
+};
+let plat='any',style='random',cur=[];const saved=[];
+function word(){const c='bdfgklmnprstvzh',v='aeiou';let w='';for(let i=0,n=2+Math.floor(Math.random()*2);i<n;i++)w+=pick(c)+pick(v)+(Math.random()<.3?pick('lnrs'):'');return w[0].toUpperCase()+w.slice(1)}
+function fix(u,R,low){u=u.replace(R.re,'');if(low||R.lc)u=u.toLowerCase();if(R.one){let s=0;u=u.replace(/_/g,()=>s?'':(s=1,'_'))}u=u.replace(/([._-])[._-]+/g,'$1').replace(/^[._-]+|[._-]+$/g,'');return u.length>=R.min&&u.length<=R.max?u:null}
+function build(){
+ const R=P[plat],kws=$('kw').value.split(',').map(s=>s.replace(/[^A-Za-z0-9]/g,'')).filter(Boolean),keys=['aesthetic','cool','funny','ai','gamer','unique'],set=new Set();let t=0;
+ while(set.size<10&&t++<300){
+  const st=style==='random'?pick(keys):style,d=B[st],sep=pick(R.sep),kw=kws.length?pick(kws):'';let parts;
+  if(st==='unique')parts=kw?[word(),kw]:[word()].concat(Math.random()<.4?[word()]:[]);
+  else if(kws.length>1&&Math.random()<.3)parts=[kw,pick(kws)];
+  else parts=kw?pick([[kw,pick(d.s)],[pick(d.p),kw],[pick(d.p),kw,pick(d.s)]]):[pick(d.p),pick(d.s)];
+  const num=$('num').checked&&Math.random()<.55?String(Math.floor(Math.random()*(Math.random()<.5?99:9999))):'';
+  const u=fix(parts.join(sep)+(sep&&num&&Math.random()<.5?sep:'')+num,R,$('low').checked);
+  if(u)set.add(u);
+ }
+ return [...set];
+}
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1500)}
+function fb(t,d){try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();d()}catch(e){toast('Press and hold to copy')}}
+function copy(t){const d=()=>toast('Copied: '+t);navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(d,()=>fb(t,d)):fb(t,d)}
+function row(u,fav){
+ const li=document.createElement('li'),s=document.createElement('span'),c=document.createElement('button'),f=document.createElement('button'),on=saved.includes(u);
+ s.textContent=u;c.textContent='Copy';c.onclick=()=>copy(u);
+ f.textContent=fav?'Remove':(on?'Saved':'Save');if(on&&!fav)f.className='on';
+ f.onclick=()=>{const i=saved.indexOf(u);i>-1?saved.splice(i,1):saved.push(u);render()};
+ li.append(s,c,f);return li;
+}
+function empty(t){const li=document.createElement('li');li.className='empty';li.textContent=t;return li}
+function render(){
+ $('out').replaceChildren(...(cur.length?cur.map(u=>row(u,0)):[empty('No names fit these rules. Try shorter keywords.')]));
+ $('fav').replaceChildren(...(saved.length?saved.map(u=>row(u,1)):[empty('Tap Save on a name you like.')]));
+ $('rule').textContent=P[plat].note+' Availability is not checked, so try the name in the app.';
+}
+function chips(){
+ const mk=(el,obj,key,get,set)=>$(el).replaceChildren(...Object.keys(obj).map(k=>{const b=document.createElement('button');b.type='button';b.textContent=get(obj[k],k);b.setAttribute('aria-pressed',k===key);b.onclick=()=>{set(k);chips()};return b}));
+ mk('plat',P,plat,o=>o.n,k=>plat=k);mk('styles',SL,style,o=>o,k=>style=k);
+}
+function run(){cur=build();render()}
+$('go').onclick=run;
+$('kw').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+document.querySelectorAll('.guide button').forEach(b=>b.onclick=()=>{plat=b.dataset.p;style=b.dataset.s;chips();run();$('gen').scrollIntoView();if(b.dataset.focus)$('kw').focus()});
+chips();render();
+</script>
+</body>
+</html>
